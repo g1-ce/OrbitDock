@@ -1,0 +1,13 @@
+*.lnk
+*.url
+library.xml*
+Links/
+test/*
+!test/*.cs
+/*.png
+/*.exe
+*.pdb
+/src/*.exe
+/obj/
+/bin/
+/verify-*/
