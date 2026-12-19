@@ -1,0 +1,173 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:s="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="星港启动器" Width="1170" Height="780" MinWidth="800" MinHeight="520" WindowStartupLocation="CenterScreen" 
+ FontFamily="Microsoft YaHei UI" FontSize="14" Background="#10141e" Foreground="#F3F6FF" UseLayoutRounding="True" AllowDrop="True"
+ TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#C4CFE1"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="8,0"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Grid>
+      <Border x:Name="Base" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+      <Border x:Name="Glow" CornerRadius="8" Background="Transparent"/>
+      <Border x:Name="DropGlow" CornerRadius="8" Background="#AC285BA0" BorderThickness="1" BorderBrush="#8CCBFF" Visibility="Collapsed" IsHitTestVisible="False"/>
+      <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="False"/>
+     </Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glow" Property="Background" Value="#14ACD1FF"/><Setter Property="Foreground" Value="White"/></Trigger>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Base" Property="BorderBrush" Value="#649EFF"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Glow" Property="Background" Value="#2994C1FF"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Background" Value="#111622"/><Setter Property="Foreground" Value="#F4F7FF"/>
+   <Setter Property="CaretBrush" Value="#92BFFF"/><Setter Property="SelectionBrush" Value="#527FEC"/>
+   <Setter Property="BorderBrush" Value="#334057"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+    <Border x:Name="Field" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="9,0">
+     <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#658BE5"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="10"/><Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="ScrollBar"><Grid Background="Transparent">
+     <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+      <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Margin="2,1" Background="#485670" CornerRadius="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid></ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Grid x:Name="Root">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="202"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border x:Name="Sidebar" Background="#151B28" BorderBrush="#242D3F" BorderThickness="0,0,1,0">
+   <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="21,19,0,26">
+     <Image x:Name="Logo" Width="39" Height="39" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="星港" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,1"/>
+     <TextBlock Text="启动器" FontSize="13" Foreground="#A1B1CC" VerticalAlignment="Center" Margin="6,5,0,0"/>
+    </StackPanel>
+    <Grid DockPanel.Dock="Bottom" Margin="13,8,13,15">
+     <StackPanel>
+      <Border Height="1" Background="#293043" Margin="6,0,6,10"/>
+      <Button x:Name="Import" Height="40" HorizontalContentAlignment="Left" Padding="13,0"/>
+      <Button x:Name="Settings" Height="40" HorizontalContentAlignment="Left" Padding="13,0"/>
+     </StackPanel>
+     <Border x:Name="RootDrop" Visibility="Collapsed" CornerRadius="10" Background="#1A2B46" BorderBrush="#456494" BorderThickness="1">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+       <TextBlock Text="&#xE74A;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" FontSize="19" Foreground="#99CBFF" Margin="0,0,0,7"/>
+       <TextBlock Text="移到顶层" FontWeight="SemiBold" Foreground="#D5E9FF"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+    <StackPanel DockPanel.Dock="Top" x:Name="MainNav" Margin="13,0"/>
+    <DockPanel DockPanel.Dock="Top" Margin="26,19,17,8">
+     <Button x:Name="NewGroup" DockPanel.Dock="Right" Width="28" Height="28" ToolTip="新建顶层分组" Padding="0"/>
+     <TextBlock Text="我的分组" VerticalAlignment="Center" FontSize="12" Foreground="#8998B3"/>
+    </DockPanel>
+    <ScrollViewer x:Name="GroupScroll" Background="Transparent" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="GroupNav" Margin="13,0,13,8"/></ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Grid Grid.Column="1">
+   <Grid.RowDefinitions><RowDefinition Height="79"/><RowDefinition/></Grid.RowDefinitions>
+   <DockPanel Margin="26,0,13,0">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" s:WindowChrome.IsHitTestVisibleInChrome="True">
+     <Button x:Name="Add" Height="38" Foreground="White" Background="#396DE6" Padding="16,0"/>
+     <Border Width="1" Height="19" Background="#31394B" Margin="17,0,10,0"/>
+     <Button x:Name="Min" Width="36" Height="34" Padding="0" ToolTip="最小化"/>
+     <Button x:Name="Max" Width="36" Height="34" Padding="0" ToolTip="最大化"/>
+     <Button x:Name="Close" Width="36" Height="34" Padding="0" ToolTip="关闭"/>
+    </StackPanel>
+    <Grid x:Name="SearchArea" Width="396" HorizontalAlignment="Left" Margin="0,0,20,0" VerticalAlignment="Center" Height="39" s:WindowChrome.IsHitTestVisibleInChrome="True">
+     <Grid.ColumnDefinitions><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Background="#1B2232" BorderBrush="#29334A" BorderThickness="1" CornerRadius="8"/>
+     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#99AAC6" Margin="14,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     <TextBlock x:Name="Hint" Margin="39,0,0,0" Text="搜索全部应用" Foreground="#94A2BA" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     <TextBox x:Name="Search" BorderBrush="Transparent" Background="Transparent" Margin="29,0,56,0" AllowDrop="False" MaxLength="200"/>
+     <TextBlock x:Name="KeyHint" Text="Ctrl + K" FontSize="12" Foreground="#8999B2" Margin="0,0,13,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     <Button x:Name="Clear" HorizontalAlignment="Right" Width="28" Height="28" Padding="0" Margin="0,0,6,0" Visibility="Collapsed" ToolTip="清空搜索"/>
+    </Grid>
+   </DockPanel>
+   <ScrollViewer Grid.Row="1" x:Name="Scroller" Background="Transparent" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="Body" Margin="26,0,16,25">
+     <Border x:Name="Hero" CornerRadius="14" Height="218">
+      <Grid>
+       <StackPanel Margin="30,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal">
+         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE945;" FontSize="14" Foreground="#ADCCFF" VerticalAlignment="Center"/>
+         <TextBlock x:Name="QuickText" Text="快速启动" Foreground="#C3D7F8" FontSize="13" Margin="7,0,0,0"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,15,0,21">
+         <Image x:Name="HeroIcon" Width="50" Height="50" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,14,0"/>
+         <TextBlock x:Name="HeroName" VerticalAlignment="Center" FontSize="30" FontWeight="Bold" TextTrimming="CharacterEllipsis" MaxWidth="395"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+         <Button x:Name="Launch" Height="40" Width="124" Background="#407AF6" Foreground="White" FontWeight="SemiBold"/>
+         <Button x:Name="Star" Width="41" Height="40" Padding="0" Background="#29B2CFFF" Margin="10,0,0,0"/>
+        </StackPanel>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,18,16">
+        <StackPanel x:Name="Dots" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <Button x:Name="Prev" Height="30" Width="30" Padding="0" Background="#820C1427" ToolTip="上一个"/>
+        <Button x:Name="Next" Height="30" Width="30" Padding="0" Background="#820C1427" Margin="6,0,0,0" ToolTip="下一个"/>
+       </StackPanel>
+      </Grid>
+     </Border>
+     <StackPanel x:Name="FolderArea" Visibility="Collapsed">
+      <DockPanel Margin="0,2,0,17">
+       <Button x:Name="Up" DockPanel.Dock="Left" Background="#202B41" Height="32" Width="34" Padding="0" Margin="0,0,8,0" ToolTip="返回上一级  Alt + ←"/>
+       <WrapPanel x:Name="Trail" VerticalAlignment="Center"/>
+      </DockPanel>
+      <WrapPanel x:Name="Folders" Margin="-6,0,-6,0"/>
+      <Border Height="1" Background="#293348" Margin="0,9,0,12"/>
+     </StackPanel>
+     <DockPanel x:Name="Toolbar" Height="38" Margin="0,22,0,14">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+       <Button x:Name="FromLibrary" Height="32" Foreground="#A7CEFF" Background="#223657" Margin="0,0,6,0" Padding="10,0" Visibility="Collapsed"/>
+       <Button x:Name="GroupAdd" Height="32" Foreground="#B4C5E2" Background="#202B41" Margin="0,0,6,0" Padding="9,0" Visibility="Collapsed"/>
+       <Button x:Name="Sort" Height="32" FontSize="13" Padding="9,0"/>
+       <Border Margin="10,0,0,0" CornerRadius="8" Background="#1A2131" Padding="3">
+        <StackPanel Orientation="Horizontal">
+         <Button x:Name="Tiles" Width="33" Height="28" Padding="0" ToolTip="网格视图"/>
+         <Button x:Name="Rows" Width="33" Height="28" Padding="0" ToolTip="列表视图"/>
+        </StackPanel>
+       </Border>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <TextBlock x:Name="Heading" FontSize="20" FontWeight="Bold" MaxWidth="260" TextTrimming="CharacterEllipsis"/>
+       <Border CornerRadius="10" Margin="10,2,0,0" Background="#232C40" Padding="8,2" VerticalAlignment="Center"><TextBlock x:Name="Count" FontSize="12" Foreground="#B7C9E8"/></Border>
+      </StackPanel>
+     </DockPanel>
+     <WrapPanel x:Name="Cards" Margin="-6,0,-6,0"/>
+     <StackPanel x:Name="Empty" HorizontalAlignment="Center" Margin="0,50,0,0">
+      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8B7;" Foreground="#60789D" HorizontalAlignment="Center" FontSize="42"/>
+      <TextBlock x:Name="EmptyText" Foreground="#ABBBD5" TextAlignment="Center" Margin="0,18"/>
+      <Button x:Name="EmptyAdd" Margin="0,4" Height="37" Background="#345FCA" Foreground="White" HorizontalAlignment="Center" Padding="18,0" Content="添加项目"/>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+   <Border x:Name="PaneDrop" Grid.Row="1" Margin="9,0,10,10" IsHitTestVisible="False" CornerRadius="12" Visibility="Collapsed" BorderThickness="2" BorderBrush="#70B6FF" Background="#114C96FF"/>
+   <Border x:Name="Toast" Grid.RowSpan="2" Panel.ZIndex="9" Background="#F02E4164" BorderBrush="#647AA2" BorderThickness="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="18,0,18,28" CornerRadius="10" Padding="19,11" Visibility="Collapsed" IsHitTestVisible="False">
+    <TextBlock x:Name="Notice" TextWrapping="Wrap"/>
+   </Border>
+  </Grid>
+  <Canvas Grid.ColumnSpan="2" Panel.ZIndex="20" IsHitTestVisible="False">
+   <Border x:Name="DragBadge" Visibility="Collapsed" MaxWidth="335" Background="#FC202F4A" BorderBrush="#71ACFD" BorderThickness="1" CornerRadius="9" Padding="14,9">
+    <StackPanel>
+     <TextBlock x:Name="DragTitle" Foreground="#F3F7FF" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+     <TextBlock x:Name="DragDetail" FontSize="12" Margin="0,4,0,0" Foreground="#B2D6FF" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Border>
+  </Canvas>
+ </Grid>
+</Window>

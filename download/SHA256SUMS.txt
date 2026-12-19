@@ -1,0 +1,2 @@
+157e8feb620a69fb7dff77cf6ed80652c864bb3ee03eea4f9dd072e2c0ce5258  OrbitDock.exe
+4a15730054ac8c7375e7c3e1064979df4de6327fc9fcccbc7b7254a4a67fff6f  OrbitDock-v1.0.0-win.zip
